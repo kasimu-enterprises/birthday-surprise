@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Mobile theme color -->
+    <meta name="theme-color" content="#000000">
+
+    <title>xtine ❤️ mumo Birthday Surprise</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<div class="hearts"></div>
+
+<!-- =========================
+     GIFT OPENING SCREEN
+========================= -->
+<div id="welcomeScreen" class="welcome">
+
+    <div class="gift-box" onclick="openGift()">🎁</div>
+
+    <h1>Tap the gift to open it, xtine ❤️ mumo</h1>
+
+    <button onclick="sayNo()">No</button>
+</div>
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+<div id="mainContent" class="container">
+
+    <h1>🎉 Happy Birthday xtine ❤️ mumo 🎉</h1>
+
+    <p class="message">
+        Happy Birthday babe ❤️ <br>
+        Today is all about celebrating you.
+    </p>
+
+    <!-- LETTER -->
+    <div class="letter">
+        <h2>A Letter For You 💌</h2>
+        <p id="letterText"></p>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="gallery">
+        <img src="images/photo1.jpg" alt="photo1">
+        <img src="images/photo2.jpg" alt="photo2">
+        <img src="images/photo3.jpg" alt="photo3">
+        <img src="images/photo4.jpg" alt="photo4">
+        <img src="images/photo5.jpg" alt="photo5">
+    </div>
+
+    <!-- MUSIC -->
+    <audio controls autoplay loop>
+        <source src="music/song.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+<script>
+    // OPEN GIFT
+    function openGift() {
+        document.getElementById("welcomeScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+
+        startHearts();
+        typeLetter();
+    }
+
+    // NO BUTTON
+    function sayNo() {
+        alert("Come back when you're ready ❤️");
+    }
+
+    // HEART ANIMATION
+    function startHearts() {
+        const container = document.querySelector(".hearts");
+
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+
+        }, 300);
+    }
+
+    // TYPING EFFECT
+    function typeLetter() {
+        const text = `
+My Love,
+
+Happy Birthday to the most special person in my life ❤️
+
+You are deeply loved, appreciated, and cherished every single day.
+
+Thank you for bringing joy, peace, and happiness into my world.
+
+I pray your life becomes even more beautiful,
+filled with success, laughter, and endless love.
+
+Happy Birthday my queen 👑
+
+Yours ❤️
+        `;
+
+        let i = 0;
+        const speed = 40;
+        const target = document.getElementById("letterText");
+
+        target.innerHTML = "";
+
+        function typing() {
+            if (i < text.length) {
+                target.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, speed);
+            }
+        }
+
+        typing();
+    }
+</script>
+
+</body>
+</html>
